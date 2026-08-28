@@ -1,0 +1,6 @@
+.DS_Store
+.guardian-workshop/
+.ipynb_checkpoints/
+.venv/
+__pycache__/
+executed-*.ipynb
