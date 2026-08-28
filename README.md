@@ -12,11 +12,11 @@ repository or download a separate data directory.
 
 Open any lab directly in Colab:
 
-- [Lab 1 — Intent Collision](https://colab.research.google.com/github/vyshakbellur/guardian-workshop-standalone/blob/main/labs/01_intent_collision.ipynb)
-- [Lab 2 — Latency–Security Curve](https://colab.research.google.com/github/vyshakbellur/guardian-workshop-standalone/blob/main/labs/02_latency_curve.ipynb)
-- [Lab 3 — Stateful Chain](https://colab.research.google.com/github/vyshakbellur/guardian-workshop-standalone/blob/main/labs/03_stateful_chain.ipynb)
-- [Lab 4 — False-Positive Math](https://colab.research.google.com/github/vyshakbellur/guardian-workshop-standalone/blob/main/labs/04_false_positive_math.ipynb)
-- [Lab 5 — Cache Staleness](https://colab.research.google.com/github/vyshakbellur/guardian-workshop-standalone/blob/main/labs/05_cache_staleness.ipynb)
+- [Lab 1 — Intent Collision](https://colab.research.google.com/github/vyshakbellur/guardian-workshop/blob/main/labs/01_intent_collision.ipynb)
+- [Lab 2 — Latency–Security Curve](https://colab.research.google.com/github/vyshakbellur/guardian-workshop/blob/main/labs/02_latency_curve.ipynb)
+- [Lab 3 — Stateful Chain](https://colab.research.google.com/github/vyshakbellur/guardian-workshop/blob/main/labs/03_stateful_chain.ipynb)
+- [Lab 4 — False-Positive Math](https://colab.research.google.com/github/vyshakbellur/guardian-workshop/blob/main/labs/04_false_positive_math.ipynb)
+- [Lab 5 — Cache Staleness](https://colab.research.google.com/github/vyshakbellur/guardian-workshop/blob/main/labs/05_cache_staleness.ipynb)
 
 Then choose **Runtime → Run all**. You can also download a notebook from
 `labs/` and upload it through **File → Upload notebook** in Colab.
