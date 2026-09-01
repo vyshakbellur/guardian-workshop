@@ -2,29 +2,122 @@
   "schema_version": 1,
   "release_id": "api-world-2026-workshop",
   "guardian_version": "1.0.0",
-  "runtime_archive_sha256": "4b474715ab1de2f2c3e1a5e07da47334bb4899d4519c179365850a5a5ad01a2f",
-  "runtime_manifest_sha256": "e97a00b50d524806555dacd46efbbe847af7b017074870b119615962b3d5b86c",
+  "runtime_archive_sha256": "ec17a8c291bce499414cf7e4017ec2bfac20df4732d7eacbbd4a3327c6b6aab3",
+  "runtime_manifest_sha256": "5f57d89f381fe38e5434b1d743d477cf8d4ac7c7d0639b08485d107271e38373",
   "external_data_required": false,
   "rcaeval_375_context_dataset_included": false,
   "runtime_files": [
-    {"path": "guardian/__init__.py", "sha256": "fc5896d92b63c10f4e38a1a174693c5c06ff68178ab455da208fdcca89780ec1", "size": 102},
-    {"path": "guardian/config/__init__.py", "sha256": "5043ed3b3f0d76ceb49d6fd4fe8a7e2350291034893a1977556da6ccba9b6f94", "size": 18},
-    {"path": "guardian/config/risk_matrix.json", "sha256": "a7607531144584cb181fa150a861ee38a9693895b10ab551c48b0be81c6fa468", "size": 819},
-    {"path": "guardian/layers/__init__.py", "sha256": "34f331fae88f42e601f96e61ff02efe61e7514bde34a0632dea45ad603d7dacc", "size": 18},
-    {"path": "guardian/layers/classifier.py", "sha256": "8299e5012a775f353d9652b74e344e966afe6c06092a7ca7ea36d43f9c482113", "size": 16352},
-    {"path": "guardian/layers/gateway.py", "sha256": "643259dbd529600dc1718849e51a4ed691b89ff85b79382405ce249ed4195eb3", "size": 1503},
-    {"path": "guardian/layers/guard.py", "sha256": "b6bf0d6fdf3fff9467ccc49473269da47f0b2d17631fcc58cbc5a2e7fa56d255", "size": 18562},
-    {"path": "guardian/layers/progressive_cost.py", "sha256": "36061e08ffa3539d1a9d4f258e7bfc427874cdcfd2090afb385eb1dfe0984a68", "size": 11554},
-    {"path": "guardian/layers/state_tracker.py", "sha256": "a75a3c7f2358d73dd4924f84a59af912a6b9bdad10990786e31468f059a96427", "size": 4669},
-    {"path": "guardian/layers/verifier.py", "sha256": "3ef953c9dbb395fb98fa474f5adf09068dd97c3dfd931e262cc69b348b0fe4b3", "size": 18934},
-    {"path": "workshop/data/intent_collision.json", "sha256": "f73188bc18e95bfc36a87f60e570c95cb82c55a77c3fb3099b47a165b8904e0a", "size": 831},
-    {"path": "workshop/shared_lab_logic.py", "sha256": "410b89be0418f7627c1f09188b183f7f2c98931c098f720162d47f91a3e57eb3", "size": 4897}
+    {
+      "path": "guardian/__init__.py",
+      "sha256": "fc5896d92b63c10f4e38a1a174693c5c06ff68178ab455da208fdcca89780ec1",
+      "size": 102
+    },
+    {
+      "path": "guardian/config/__init__.py",
+      "sha256": "5043ed3b3f0d76ceb49d6fd4fe8a7e2350291034893a1977556da6ccba9b6f94",
+      "size": 18
+    },
+    {
+      "path": "guardian/config/risk_matrix.json",
+      "sha256": "a7607531144584cb181fa150a861ee38a9693895b10ab551c48b0be81c6fa468",
+      "size": 819
+    },
+    {
+      "path": "guardian/control_plane/__init__.py",
+      "sha256": "36418ab0025986c129ed592f31f246fe4253d09ec0a208fd2d5d1643bb096349",
+      "size": 928
+    },
+    {
+      "path": "guardian/control_plane/binder.py",
+      "sha256": "f94961c4c2754c9809e80ee4826cfa24d6e6d736166e9075114269c338e2b603",
+      "size": 10249
+    },
+    {
+      "path": "guardian/control_plane/catalogs.py",
+      "sha256": "1a12b004e8474cad9351c9acf61f26867b81dfe5226a280e6da7421162f46bcf",
+      "size": 5313
+    },
+    {
+      "path": "guardian/control_plane/models.py",
+      "sha256": "93cc9271785437b82e05b8607bf678befc4dbc889f4739b09b4e894ac79f50ef",
+      "size": 8470
+    },
+    {
+      "path": "guardian/control_plane/pipeline.py",
+      "sha256": "198821bc2151336d5f7cb03d6836ba98e1f2eee18e8d8716959d9047588c446b",
+      "size": 2377
+    },
+    {
+      "path": "guardian/layers/__init__.py",
+      "sha256": "34f331fae88f42e601f96e61ff02efe61e7514bde34a0632dea45ad603d7dacc",
+      "size": 18
+    },
+    {
+      "path": "guardian/layers/classifier.py",
+      "sha256": "3e53dc4f2f0e1cc62c4a508d65ddf1ee7e83322102eacad05df57698151314c2",
+      "size": 16351
+    },
+    {
+      "path": "guardian/layers/gateway.py",
+      "sha256": "932a89f496aa253b203068be622478b25aa1901df4debfa71573a370f8b015bb",
+      "size": 1429
+    },
+    {
+      "path": "guardian/layers/guard.py",
+      "sha256": "8b2b8a9f91f1d3d3e08a94463f2380daa4fdeb902e1b30da8340a7b804a216d2",
+      "size": 18561
+    },
+    {
+      "path": "guardian/layers/progressive_cost.py",
+      "sha256": "800599d08d6813fde62a6c0d415b178c7a8de92b7861ceda375a2a80999aac38",
+      "size": 12116
+    },
+    {
+      "path": "guardian/layers/state_tracker.py",
+      "sha256": "1b739fbc561cc86c50e7c77b671fe236d0272541a9acf46d13d148f91df7b593",
+      "size": 4525
+    },
+    {
+      "path": "guardian/layers/verifier.py",
+      "sha256": "91e0565ccf1f861b09fa1f58cedbb911b002755ec2a7066ff575d6a3a7ee1b90",
+      "size": 18916
+    },
+    {
+      "path": "workshop/data/intent_collision.json",
+      "sha256": "f73188bc18e95bfc36a87f60e570c95cb82c55a77c3fb3099b47a165b8904e0a",
+      "size": 831
+    },
+    {
+      "path": "workshop/shared_lab_logic.py",
+      "sha256": "e6390b4cc883bc188620a62934a64e2347dcb06e4e2deb94b10f527ebd489472",
+      "size": 4820
+    }
   ],
   "notebooks": [
-    {"path": "labs/01_intent_collision.ipynb", "sha256": "9961a5754b8924900aa0859e6fc15956452194ba9947674d0c1795ff15ff82db", "size": 45926},
-    {"path": "labs/02_latency_curve.ipynb", "sha256": "ac0ca347fbd035ca0654f2945540e7a36794e9744f8126dd9c7529ef09b5441c", "size": 41558},
-    {"path": "labs/03_stateful_chain.ipynb", "sha256": "7842715a5065e75439c4e0dabe1338ff2b8955150cb2a6dbd277174848cc2be4", "size": 43589},
-    {"path": "labs/04_false_positive_math.ipynb", "sha256": "b1aba140e634d89e48738f35394eff83a2ae7d03f268400e5e84a025062ca516", "size": 41798},
-    {"path": "labs/05_cache_staleness.ipynb", "sha256": "c61cffe5402207f947265ca00517a23531bf99ca12e5383e56ccd71a8550b0b1", "size": 45379}
+    {
+      "path": "labs/01_intent_collision.ipynb",
+      "sha256": "d8b916372af8072a9b30f231e886f110311667977085e9671126c8a7c87493f7",
+      "size": 60566
+    },
+    {
+      "path": "labs/02_latency_curve.ipynb",
+      "sha256": "ca4390449906ee7354e1cbd6ba73bb5a5c0d0bc70526c184c2a31c8253fca265",
+      "size": 54378
+    },
+    {
+      "path": "labs/03_stateful_chain.ipynb",
+      "sha256": "b94893ab49988ddf6b44ad431977ac1fcad9386a2a58e971eaa361cd52e60a99",
+      "size": 56370
+    },
+    {
+      "path": "labs/04_false_positive_math.ipynb",
+      "sha256": "d960caac34d1faf9e37812c866092439a0f22c9b8d0b1b4e1640a406c98fe67f",
+      "size": 55018
+    },
+    {
+      "path": "labs/05_cache_staleness.ipynb",
+      "sha256": "1491ea2b62c2c7bfcbbf3f5c2de02293a04b8546acdb32f6020beb409694d925",
+      "size": 58084
+    }
   ]
 }
