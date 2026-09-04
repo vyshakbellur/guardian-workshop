@@ -8,6 +8,13 @@ Guardian runtime and the synthetic fixture it needs. You can upload one
 notebook by itself to Google Colab; you do not need to clone the Guardian source
 repository or download a separate data directory.
 
+## Presentation
+
+- [API World 2026 public research brief](slides/API_World_2026_Guardian_LinkedIn_Visual.pptx)
+
+The presentation describes Guardian as a reproducible workshop prototype. The
+notebooks below let readers inspect the assumptions and rerun the demonstrations.
+
 ## Run in Google Colab
 
 Open any lab directly in Colab:
