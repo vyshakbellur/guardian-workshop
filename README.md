@@ -1,7 +1,7 @@
 # Guardian Workshop — Standalone Labs
 
-Participant kit for **The Latency–Security Curve: Operational Engineering for
-High-Scale Agentic Architectures** at API World 2026.
+Participant kit for talks and workshops about deterministic assurance
+boundaries for agentic systems.
 
 Each notebook in `labs/` embeds a SHA-256-verified snapshot of the minimal
 Guardian runtime and the synthetic fixture it needs. You can upload one
@@ -11,9 +11,23 @@ repository or download a separate data directory.
 ## Presentation
 
 - [API World 2026 public research brief](slides/API_World_2026_Guardian_LinkedIn_Visual.pptx)
+- [Visible assurance talk: right tools, calls, authorizations, and effects](slides/SENTINEL_Visible_Assurance_Talk.pptx)
 
 The presentation describes Guardian as a reproducible workshop prototype. The
 notebooks below let readers inspect the assumptions and rerun the demonstrations.
+
+## Visible $1 transfer demo
+
+The browser-based demo contrasts three scenarios: a legitimate payment, fraud
+that is stopped after risk signals cross a deterministic threshold, and fraud
+that continues under an overbroad policy.
+
+```bash
+python3 demo/transfer_assurance_demo.py
+```
+
+No installation is required beyond Python 3.10 or newer. See the
+[demo guide](demo/README.md) for the scenarios, safety boundaries, and caveats.
 
 ## Run in Google Colab
 
@@ -59,8 +73,8 @@ jupyter notebook labs/01_intent_collision.ipynb
 ## What is and is not included
 
 - Included: the deterministic Guardian code exercised by these labs, synthetic
-  `.invalid` attack destinations, generated workloads, and fixed-seed
-  simulations.
+  `.invalid` attack destinations, generated workloads, fixed-seed simulations,
+  and a standalone educational transfer demo.
 - Not included: the approximately 2 GB RCAEval corpus used for the separate
   375-context audit, production logs, malware, model inference, or Redis.
 - The 375-context result is an instructor benchmark result, not a hidden input
