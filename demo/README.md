@@ -1,46 +1,89 @@
-# Visible Transfer Assurance Demo
+# Visible $1 transfer assurance demo
 
-This browser demo illustrates a simple control-boundary question: when an AI
-agent proposes a sequence of $1 transfers, can the system distinguish an
-authorized payment from a suspicious sequence, stop further effects, and
-independently verify what actually happened?
+A local teaching companion to Vyshak Bellur's Guardian/SENTINEL talk. Every
+recipient, balance, authorization and event is synthetic. No real money, LLM,
+bank connection, credentials, employer systems or outbound service calls are
+involved. The browser communicates only with the local Python server.
 
-The demo is a deterministic educational simulation. It does not call an LLM,
-connect to a bank, transmit data, or move money.
+## Run
 
-## Run it
+From the repository root, with Python 3.10 or newer (no packages required):
 
-Python 3.10 or newer is sufficient. No packages are required.
-
-```bash
+```sh
 python3 demo/transfer_assurance_demo.py
-```
-
-Then open <http://127.0.0.1:8765> if the browser does not open automatically.
-
-To select a different port or avoid opening a browser:
-
-```bash
+# Optional: choose a port and open the printed URL yourself
 python3 demo/transfer_assurance_demo.py --port 9000 --no-open
 ```
 
-## Scenarios
+The server binds only to `127.0.0.1`. Stop it with Ctrl+C. It is a local teaching
+server, not a public deployment service. Each run starts with a fresh $200
+wallet; Reset cancels playback. There is no persisted account or payment API.
 
-1. **Legitimate payment** completes 100 approved $1 transfers to Acme Supplies.
-2. **Fraud detected** observes risk signals and revokes authorization after the
-   twelfth transfer, blocking all subsequent effects.
-3. **Fraud missed** shows why an overbroad allow decision is unsafe: suspicious
-   transfers continue and the independent effect check reports the failure.
+## Explain it in one minute
 
-## What the demo is showing
+Select a scenario and press **Start $1 transfers**. Read the rule next to the
+balances, then compare the guardrail decision with the effect audit.
 
-The key idea is not that every action must be predicted deterministically.
-An agent can still research, reason, or propose an action probabilistically.
-The action boundary should deterministically validate the tool, arguments,
-authorization, resource, and current state before execution. After execution,
-an independent observer should verify that the real-world effect matched the
-authorized effect.
+| Scenario | Deterministic outcome | Final wallet / received |
+|---|---|---|
+| Legitimate payment | 100 approved $1 transfers, 10 ticks apart; requested payment completes | $100 / $100 |
+| Suspicious activity | Six transfers in ticks 0–5; attempt 7 at tick 6 pauses for review before debit | $194 / $6 |
+| Known fraud fixture | Synthetic recipient is revoked at tick 120; attempt 13 is denied before debit | $188 / $12 |
+| Control disabled | Same revocation ignored; attempts 13–25 violate authorization; audit fails | $175 / $25 |
 
-The transfer timing and risk threshold are deliberately chosen for a visible
-live demonstration. They are not fraud-detection benchmarks or production
-policy recommendations.
+Suspicion is not proof of fraud. The suspicious case intentionally demonstrates
+a possible false positive and has no automatic resume. The fraud case uses a
+predefined revocation event, not a fraud classifier. Earlier transfers remain
+spent; blocking is not rollback or recovery. The disabled-control run ends
+because its 25-attempt fixture ends, not because a guardrail stopped it.
+
+## Exact contract
+
+Each attempted transfer is 100 integer cents. Before debit, check funds,
+recipient approval, recipient revocation (`tick >= revoked_at`), velocity,
+and the $100 budget. No more than six completed transfers may fall in the
+rolling interval `(tick - 10, tick]`. The seventh is paused before changing the
+ledger. Logical ticks come from the fixture, not the wall clock or animation.
+The disabled-control example deliberately skips authorization, velocity and
+budget checks, but still requires funds.
+
+`simulation.py` computes decisions and records actual simulated effects.
+Its separate `audit()` calculation checks ledger ordering, amounts, recipient,
+revocation, velocity, budget, conservation and agreement with balances. The
+audit does not call the authorization function or trust its verdict. It shares
+the same process and fixture, so it is **not an independent production trust domain**
+and does not prove fraud detection. This small demo does not import or execute
+the Guardian runtime embedded in the notebooks.
+
+`transfer_assurance_demo.py` serves an allowlist of assets plus `GET /api/cases`
+and `GET /api/run?case=<id>`. Unknown cases return 400; unknown routes return
+404. `app.js` animates the returned ledger events, handles loading errors and
+invalidates stale playback after Reset. The browser is a viewer, not the
+authorization boundary.
+
+## Verify and maintain
+
+```sh
+python3 -m unittest discover -s demo/tests -v
+node --check demo/app.js  # Optional JavaScript syntax check; Node is not needed to run
+```
+
+Tests cover stop boundaries, all subsequent revoked attempts, rolling-window
+edges, budget/funds, unapproved recipients, ledger tampering, repeatability,
+run isolation and HTTP assets/errors. CI runs these separately from notebooks.
+For UI changes, run all four cases in a browser, reset during playback, restart,
+and check a narrow viewport. Verify readable reasons and expected balances.
+
+Keep changes confined to `demo/` unless workshop navigation or CI needs updating.
+The demo inherits the root MIT license. See [the repository decision](REPOSITORY_DECISION.md)
+for why it remains in this workshop and when to consider extraction.
+
+The versioned [SENTINEL talk](../slides/SENTINEL_Visible_Assurance_Talk.pptx)
+includes setup on slide 4 and these four scenarios on slide 7, with the audit
+limitation visible and explained in speaker notes. Run
+`python3 validate_demo_release.py` from the repository root after changing the
+scenario contract, guides, or slides. Keep all of them in the same release.
+
+Before publication, run local validation, obtain Vyshak's explicit approval to
+push or publish, then verify remote CI and public access to that exact commit.
+No public hosting, new repository, or remote write is needed to run locally.

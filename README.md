@@ -1,4 +1,4 @@
-# Guardian Workshop — Standalone Labs
+# Guardian Workshop — Synthetic Transfer Demo and Standalone Labs
 
 Participant kit for talks and workshops about deterministic assurance
 boundaries for agentic systems.
@@ -8,25 +8,42 @@ Guardian runtime and the synthetic fixture it needs. You can upload one
 notebook by itself to Google Colab; you do not need to clone the Guardian source
 repository or download a separate data directory.
 
-## Presentation
+## Presentations included in this repository
 
 - [API World 2026 public research brief](slides/API_World_2026_Guardian_LinkedIn_Visual.pptx)
 - [Visible assurance talk: right tools, calls, authorizations, and effects](slides/SENTINEL_Visible_Assurance_Talk.pptx)
 
-The presentation describes Guardian as a reproducible workshop prototype. The
-notebooks below let readers inspect the assumptions and rerun the demonstrations.
+Both editable PowerPoint decks are versioned in `slides/` alongside the code.
+The SENTINEL talk includes the browser setup, four transfer scenarios, and audit
+limitations. The API World brief covers the notebook experiments and points to
+the optional demo. See [slide notes and scope](slides/README.md).
 
 ## Visible $1 transfer demo
 
-The browser-based demo contrasts three scenarios: a legitimate payment, fraud
-that is stopped after risk signals cross a deterministic threshold, and fraud
-that continues under an overbroad policy.
+The browser-based demo shows an approved payment, a suspicious burst paused
+for review, a revoked synthetic recipient blocked before the next debit, and
+a disabled-control comparison. Each stop has a computed, visible rule; a
+separate ledger audit verifies the simulated effects.
 
 ```bash
 python3 demo/transfer_assurance_demo.py
 ```
 
-No installation is required beyond Python 3.10 or newer. See the
+Run from the repository root. No installation is required beyond Python 3.10
+or newer; Jupyter and the notebook dependencies are not needed. The server
+opens `http://127.0.0.1:8765` and binds only to your own computer.
+
+| Scenario | Outcome | Wallet / received |
+|---|---|---|
+| Legitimate payment | 100 approved transfers complete | $100 / $100 |
+| Suspicious activity | Attempt 7 pauses at the velocity limit | $194 / $6 |
+| Known fraud fixture | Attempt 13 is denied at recipient revocation | $188 / $12 |
+| Control disabled | 25-attempt fixture ends; audit detects 13 unauthorized effects | $175 / $25 |
+
+All data is synthetic. The audit uses a separate calculation in the same process
+and fixture, **not an independent production observer**. The demo enforces a
+predefined revocation; it is not a fraud classifier. Earlier transfers remain
+spent. It does not execute the Guardian runtime embedded in the labs. See the
 [demo guide](demo/README.md) for the scenarios, safety boundaries, and caveats.
 
 ## Run in Google Colab
@@ -46,7 +63,7 @@ GitHub and Bitbucket can store and render notebooks, but they do not execute
 them. Colab itself requires internet access; the experiments do not call an
 LLM, API, Redis, or external security service.
 
-## Run locally
+## Run notebooks locally (optional)
 
 Python 3.10 or newer is required.
 
@@ -82,7 +99,15 @@ jupyter notebook labs/01_intent_collision.ipynb
 
 ## Verify the release
 
-Check file integrity without starting Jupyter:
+Check demo behavior and consistency between code, documentation and slides:
+
+```bash
+python3 -m unittest discover -s demo/tests -v
+python3 validate_demo_release.py
+node --check demo/app.js  # Optional syntax check; Node is not needed to run the demo
+```
+
+Check notebook file integrity without starting Jupyter:
 
 ```bash
 python validate_release.py --checksums-only
@@ -97,6 +122,15 @@ python validate_release.py
 The second command requires Jupyter and the packages in `requirements.txt`.
 The notebooks are generated artifacts; changes should be made in the Guardian
 source repository and rebuilt, not edited directly here.
+
+## Release and sharing
+
+Keep the demo files, both PPTX decks, and guides in the same release commit.
+The workflows in `.github/workflows/` validate the demo and notebooks separately.
+After local validation and maintainer approval to publish, push the approved
+commit, confirm remote CI succeeds and the commit is publicly accessible, then
+use a commit-specific code link for announcements. Local checks alone do not
+establish remote CI success or public availability.
 
 ## Safety
 
